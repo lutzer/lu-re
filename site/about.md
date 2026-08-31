@@ -18,6 +18,14 @@ Get in touch with me by writing to <a id="email-address" href="">lutz AT lu-re D
 
 ## Exhibtions & Publications
 
+* # 2026
+  **Local Community Network, Réseau Local or Radio: A Decentralised, Autonomous Infrastructure for Climate Change Adaptation in Rural West Africa**
+  Submission to NordiCHI Conference in Vaasa, Finland (2026)
+
+* # 2026 
+  **Space is the place**
+  Teleagriculture Workshop at Platzhaus Helmholtzplatz in June 2026
+
 * # 2022
   **Hello Quasselstrippe** 
   Exhibition at Weizenbaum Conference 2022.

@@ -2,7 +2,7 @@
 title: "Factory International"
 tags: project
 thumbnail: thumb.webp
-color: 1
+color: 4
 date: 2024-03-01
 ---
 
