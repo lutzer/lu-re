@@ -35,4 +35,4 @@ The system also incorporates a locally hosted Large Language Model (LLM) that su
 
 [Link to Project Documentation](https://minodulcn.github.io/)
 
-*Created in collaboration with Friederike Fröbel, Ousia FOLI-BEBE, Séti Afanou, Jannes Ulbrich and Victoire Eyram Tsamedi.*
+*Created in collaboration with Friederike Fröbel, Ousia FOLI-BEBE, Séti Afanou, Jannes Ulbrich, Carina Lange, Victoire Eyram Tsamedi and the German Research Center for Artifical Intelligence (DFKI). The project is funded by the BMBF.*
