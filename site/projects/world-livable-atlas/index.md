@@ -7,7 +7,7 @@ date: 2026-08-01
 visible: true
 ---
 
-*The world livable is meaning to find the most livable places on our planet. I divides the earth into a grid of cells and uses publicly available data to score each of these cells using an adjustable weighting system.*
+*The world livable is meaning to find the most livable places on our planet. It divides the earth into a grid of cells and uses publicly available data to score each of these cells using an adjustable weighting system.*
 
 <span class="more"></span>
 
