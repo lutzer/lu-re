@@ -149,6 +149,9 @@ Get in touch with me by writing to <a id="email-address" href="">lutz AT lu-re D
 * # 2025 - now
   *Freelance Design Researcher and Software Developer* at **Deutsches Forschungszentrum für Künstliche Intelligenz (DFKI)** in Project 'Minodu – Fostering local sustainable development through research and technology'. Conducting research and implementation of an offline AI-enabled agricultural knowledge transfer platform targeting non-literate farmers in rural Togo.
 
+* # 2026 - 2026
+  *Technical Guest Instructor* at **NYU Berlin**, Delivered a lecture series on coding, AI, and web technologies for the GLAM sector (galleries, libraries, archives, museums) as part of the course “Augmenting the Gallery.”
+
 * # 2022 - 2025
   *Creative Coder and Technologist* at **NEEEU Spaces**, Developed multiple interactive VR/AR experiences and digital installations for cultural institutions including Manchester Factory International, Martin-Gropius-Bau Berlin, Science Museum London and Kölnisches Stadtmuseum. Combining custom hardware prototypes with mobile and web applications and 3D visualizations.
 
@@ -186,15 +189,17 @@ Get in touch with me by writing to <a id="email-address" href="">lutz AT lu-re D
 <div id="education" class="list">
 
 ## Education
+* # 2026 - 2027
+  Machine Learning & Data Science intensive program (3 month fulltime) at **Data Science Retreat**, Berlin
 
 * # 2013 - 2014
-  Master Thesis conducted at Design Research Lab, Universität der Künste Berlin.
+  Master Thesis conducted at Design Research Lab, **Universität der Künste Berlin**.
 
 * # 2011 - 2014
-  Chalmers University of Technology, Göteborg. Master in Interaction Design
+  **Chalmers University of Technology**, Göteborg. Master in Interaction Design
 
 * # 2005 - 2009
-  Freie Universität Berlin. Bachelor of Bioinformatics
+  **Freie Universität Berlin**. Bachelor of Bioinformatics
 
 </div>
 
