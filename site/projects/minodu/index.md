@@ -31,7 +31,15 @@ The LCN’s hardware is designed for robustness and long-term deployment in low-
 
 The system also incorporates a locally hosted Large Language Model (LLM) that supports the interpretation of weather data and facilitates access to a knowledge database of agricultural practices.
 
+<div class="gallery">
 {% image, "home.png", "The main page of the Minodu App", null, "image" %}
+{% image, "agriculture.png", "The main page of the Minodu App", null, "image" %}
+{% image, "forum.png", "The main page of the Minodu App", null, "image" %}
+{% image, "chatbot.png", "The main page of the Minodu App", null, "image" %}
+{% image, "meteo.png", "The main page of the Minodu App", null, "image" %}
+{% image, "market.png", "The main page of the Minodu App", null, "image" %}
+</div>
+
 
 [Link to Project Documentation](https://minodulcn.github.io/)
 
