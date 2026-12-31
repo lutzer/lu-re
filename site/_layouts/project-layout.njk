@@ -11,30 +11,45 @@ navbarWithSlug: true
   </div>
   <div id="picture-overlay" onclick="onOverlayCloseClicked(event)">
     <div id="picture-overlay-image"></div>
-    <div class="close"><a href="#" onclick="onOverlayCloseClicked(event)">Close</a></div>
+    <div class="close"><a href="#">Close</a></div>
   </div>
 </div>
 
 <script>
   const overlayImgElement = document.getElementById('picture-overlay-image')
   const overlayElement = document.getElementById('picture-overlay')
-  const onOverlayCloseClicked = function(event) {
-    if (event.target.nodeName != "IMG") {
-      overlayElement.classList = ""
-      overlayImgElement.replaceChildren(...[])
-      event.preventDefault()
-    }
+
+  const closeOverlay = function() {
+    overlayElement.classList.remove("show")
+    overlayImgElement.replaceChildren()
   }
+
+  // any click in the overlay closes it, except on the picture itself
+  const onOverlayCloseClicked = function(event) {
+    event.preventDefault()
+    if (event.target.nodeName != "IMG")
+      closeOverlay()
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === "Escape")
+      closeOverlay()
+  })
 
   {
     const images = Array.from(document.getElementsByClassName('image'))
     images.forEach( (ele) => {
-      ele.addEventListener('click', (event) => {
-        if (!event.target.className.includes('image'))
-          return false
-        var pictureElement = event.target.cloneNode(true)
-        overlayImgElement.replaceChildren(...[pictureElement])
-        overlayElement.classList = "show"
+      ele.addEventListener('click', () => {
+        const img = ele.querySelector('img')
+        if (!img || !img.naturalWidth)
+          return
+        const pictureElement = ele.cloneNode(true)
+        // size the zoomed image to the picture's own proportions (no letterbox),
+        // so clicks right next to it count as background
+        const ratio = img.naturalWidth / img.naturalHeight
+        pictureElement.querySelector('img').style.width = `min(90vw, calc(80vh * ${ratio}))`
+        overlayImgElement.replaceChildren(pictureElement)
+        overlayElement.classList.add("show")
       })
     })
   }
