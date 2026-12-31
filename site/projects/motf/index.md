@@ -2,7 +2,7 @@
 title: Memories of the Future
 tags: project
 thumbnail: screen1.jpeg
-color: 3
+color: 2
 date: 2020-04-01
 ---
 
