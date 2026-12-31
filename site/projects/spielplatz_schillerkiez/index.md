@@ -26,14 +26,13 @@ The survey is build around an interactive isometric tilemap, on which participan
 
 
 
-<div class="gallery">
+<div class="gallery cols-3">
   {% image, "screen1.png", "Interface Screenshot", null, "image" %}
   {% image, "screen2.png", "Interface Screenshot", null, "image" %}
   {% image, "screen3.png", "Interface Screenshot", null, "image" %}
   {% image, "screen4.png", "Interface Screenshot", null, "image" %}
   {% image, "screen5.png", "Interface Screenshot", null, "image" %}
   {% image, "screen6.png", "Interface Screenshot", null, "image" %}
-  {% image, "screen7.png", "Interface Screenshot", null, "image" %}
 </div>
 
 *This tool was conceptualized and created for Diakonisches Werk Berlin. All the assets and graphics were made by Sidra Ashraf.*

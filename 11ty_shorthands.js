@@ -28,7 +28,12 @@ module.exports = function(eleventyConfig, config) {
     }
 
     const image = Image.generateHTML(metadata, imageAttributes)
-    return divClass ? `<div class="${divClass}">${image}</div>` : image
+
+    // aspect ratio, used by .gallery to size images without cropping
+    const { width, height } = Object.values(metadata)[0][0]
+    const aspectRatio = (width / height).toFixed(4)
+
+    return divClass ? `<div class="${divClass}" style="--ar: ${aspectRatio}">${image}</div>` : image
   }
 
   // image shorthand

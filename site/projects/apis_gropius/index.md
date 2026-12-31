@@ -29,7 +29,7 @@ Watch Apis Gropius Pollinating the architecture and constructing their hives.
 
 {% image, "apis2.webp", "Building of the hive", null, "image" %}
 
-<div class="gallery">
+<div class="gallery cols-3">
 {% image, "apis_screen1.webp", "", null, "image contain" %}
 {% image, "apis_screen2.webp", "", null, "image contain" %}
 {% image, "apis_screen3.webp", "", null, "image contain" %}

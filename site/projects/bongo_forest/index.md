@@ -17,10 +17,9 @@ color: 2
 
 Visitors can interact with the installation using a drum that is placed in the middle of a clearing and senses the players touch. The signal is sent via radio to the surounding drums, triggering an audio visual reaction. Each drum has its own responding pattern, reacting in a slightly different manner to the received signals. 
 
-<div class="gallery">
+<div class="gallery cols-3">
 {% image, "img1.jpeg", "Image of the Installation", null, "image" %}
 {% image, "img2.jpeg", "Image of the Installation", null, "image" %}
-{% image, "img3.jpeg", "Image of the Installation", null, "image" %}
 {% image, "img4.jpeg", "Image of the Installation", null, "image" %}
 </div>
 

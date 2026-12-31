@@ -42,7 +42,7 @@ For Factory Settings, he’s created Power Up! – a vibrant world of weird and 
 
 Ready to explore? Download Factory Settings app for iPhone here and Android here, or pop down to Aviva Studios and scan a QR code to download Factory Settings for free – and see the world differently through your screen.
 
-<div class="gallery">
+<div class="gallery cols-3">
   {% image, "sachs1.png", "Final Letterbox", null, "image" %}
   {% image, "sachs2.png", "Final Letterbox", null, "image" %}
 </div>

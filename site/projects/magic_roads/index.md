@@ -26,7 +26,7 @@ The mobile app makes use of AR elements (AR = augmented reality) to create magic
 The story of Lucius and the augmented reality scenes, which make skeletons dance and chickens predict the future, bring the archaeological objects in the exhibition at the LWL-Römermuseum in Haltern am See back to life and create an immersive experience.
 
 
-<div class="gallery">
+<div class="gallery cols-3">
 {% image, "dices.png", "", null, "image contain" %}
 {% image, "chicken.jpeg", "", null, "image contain" %}
 {% image, "treueid.png", "", null, "image contain" %}
