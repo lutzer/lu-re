@@ -2,7 +2,7 @@
 title: World Livable Atlas
 tags: project
 thumbnail: thumb.png
-color: 2
+color: 1
 date: 2026-08-01
 visible: true
 ---

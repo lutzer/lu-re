@@ -51,13 +51,6 @@ bodyClass: project-list-page
       const item = snapper.calculateClosestItem()
       const color = item.dataset.color
 
-      if (themeElement.className == "color-"+color)
-        return
-
-      // set color css class
-      const header = document.getElementById("header")
-      var newheader = header.cloneNode(true);
-      header.parentNode.replaceChild(newheader, header);
       themeElement.className = "color-"+color
     }
 

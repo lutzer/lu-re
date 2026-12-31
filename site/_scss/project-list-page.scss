@@ -1,20 +1,38 @@
-@use "sass:color";
-
 @import "vars.scss";
+
+// registered as a color so the browser can transition it; everything that
+// uses var(--theme-bg) (backdrop + header gradient) fades along with it
+@property --theme-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
 
 .project-list-page {
 
   #color-theme {
+    transition: --theme-bg $theme-transition-time;
+
+    // fixed backdrop for the theme color: background-color transitions on the
+    // scroll container (#project-list) are not repainted by the browser
+    &::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: var(--theme-bg);
+    }
+
     @each $theme in $color-themes {
       &.color-#{nth($theme, 1)} {
+        --theme-bg: #{nth($theme, 2)};
 
         #project-list {
-          background-color: nth($theme, 2);
           color: nth($theme,3);
-        }
-
-        #header {
-          background-image: linear-gradient(to top, color.change(nth($theme, 2), $alpha: 0), color.change(nth($theme, 2), $alpha: 1) 90%);
         }
       }
     }
@@ -40,14 +58,8 @@
     text-align: center;
     height: 80px;
     z-index: 2;
-    opacity: 1;
-    animation: fade-transition $theme-transition-time;
     pointer-events: none;
-
-    @keyframes fade-transition {
-      0%   {opacity: 0}
-      100% {opacity: 1}
-    }
+    background-image: linear-gradient(to top, transparent, var(--theme-bg) 90%);
   }
 
   #footer {
@@ -81,7 +93,7 @@
     right: 0;
     overflow-y: auto;
     padding: 0 $outer-margin;
-    transition: color $theme-transition-time, background-color $theme-transition-time;
+    transition: color $theme-transition-time;
     z-index: 1;
 
     .project-list-item {
