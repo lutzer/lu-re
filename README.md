@@ -15,12 +15,17 @@ html generator for lu-re.de
 
 ### Deployment on server
 
-* login to server and create bare git repo with `git init --bare ~/lu-re.git`
-  * copy *.deploy/post-receive* to *~/lu-re.git/hooks/post-receive and change CHECKOUT DIR, GIT_DIR and WWW_DIR accordingly
-  * run `chmod +x ~/lu-re.git/hooks/post-receive`
-  * run `chmod 755 <WWW_DIR>`
-* add remote to local git with `git remote add production user@yourserver.com:lu-re.git`
-* then push changes with `git push production`
+The GitHub Action `.github/workflows/deploy.yml` builds the site and rsyncs *dist* to the server
+whenever the `production` branch is pushed. It logs in as the user `deploy`, which may only write into the site folder.
+
+* deploy the current main branch with `git push origin main:production`
+* or start it by hand: *Actions → Deploy → Run workflow*
+
+One time setup (see step 4 in the README of the `server-setup` repo): create the deploy key, run the server deploy and add these repository secrets:
+
+* `DEPLOY_SSH_KEY`: private key of the `deploy` user
+* `DEPLOY_HOST`: the server, e.g. `lu-re.de`
+* `DEPLOY_KNOWN_HOSTS`: output of `ssh-keyscan -t ed25519 lu-re.de`
 
 ## Development
 
