@@ -3,12 +3,13 @@ layout: base-layout.njk
 bodyClass: project-list-page
 ---
 <div class="content project-list-page">
-  <div id="color-theme">
+  {%- set projects = collections.project | filterVisible | reverse -%}
+  <div id="color-theme" class="color-{{ (projects | first).data.color }}">
     <div class="fixed-navbar">
       {% include "navbar.njk" %}
     </div>
     <div id="project-list">
-      {%- for project in collections.project | filterVisible | reverse  -%}
+      {%- for project in projects -%}
         <div id="{{project.fileSlug}}" class="project-list-item" data-color="{{ project.data.color }}">
           <div class="center">
             <h2>{{ project.data.title | safe }}</h2>

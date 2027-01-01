@@ -8,6 +8,18 @@
   initial-value: transparent;
 }
 
+// paint the page canvas in the theme color too, so nothing white shows
+// through while the mobile url bar collapses or during overscroll bounce
+html:has(body.project-list-page) {
+  transition: background-color $theme-transition-time;
+
+  @each $theme in $color-themes {
+    &:has(#color-theme.color-#{nth($theme, 1)}) {
+      background-color: nth($theme, 2);
+    }
+  }
+}
+
 .project-list-page {
 
   #color-theme {
