@@ -1,0 +1,49 @@
+/* note: custom properties can't be used in media queries, the phone
+   breakpoint (600px) is written out directly in the @media rules */
+:root {
+  --content-width: 700px;
+
+  --standard-spacing: 10px;
+  --large-spacing: 25px;
+  --outer-margin: 20px;
+
+  --primary-color: #800080;
+
+  --font1: "Inconsolata", monospace;
+  --font2: "Rubik", sans-serif;
+  --font-size: 16px;
+
+  --theme-transition-time: 500ms;
+}
+
+/* registered as a color so the browser can transition it; everything that
+   uses var(--theme-bg) (backdrop + header gradient) fades along with it */
+@property --theme-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+/* color themes: bg-color, font-color, link color, navbar hover color.
+   html:has(...) lets the page canvas pick up the theme of #color-theme */
+.color-0, html:has(#color-theme.color-0) {
+  --theme-bg: #ffffff; --theme-fg: #000000; --theme-link: #800080; --theme-nav-hover: #000000;
+}
+.color-1, html:has(#color-theme.color-1) {
+  --theme-bg: #000000; --theme-fg: #ffffff; --theme-link: #cc05cc; --theme-nav-hover: #ffffff;
+}
+.color-2, html:has(#color-theme.color-2) {
+  --theme-bg: #C8FF00; --theme-fg: #000000; --theme-link: #769700; --theme-nav-hover: #000000;
+}
+.color-3, html:has(#color-theme.color-3) {
+  --theme-bg: #d1013c; --theme-fg: #ffffff; --theme-link: #ff680f; --theme-nav-hover: #ffffff;
+}
+.color-4, html:has(#color-theme.color-4) {
+  --theme-bg: #00C8FF; --theme-fg: #000000; --theme-link: #004e83; --theme-nav-hover: #ffffff;
+}
+.color-5, html:has(#color-theme.color-5) {
+  --theme-bg: #413D3D; --theme-fg: #ffffff; --theme-link: #ff6700; --theme-nav-hover: #ffffff;
+}
+.color-6, html:has(#color-theme.color-6) {
+  --theme-bg: #ffd602; --theme-fg: #000000; --theme-link: #004e83; --theme-nav-hover: #ffffff;
+}

@@ -1,11 +1,11 @@
-const Image = require("@11ty/eleventy-img")
-const path = require("path")
-const { DateTime } = require("luxon")
-const _ = require("lodash")
-const fs = require("fs");
-const randomstring = require("randomstring");
+import Image from "@11ty/eleventy-img"
+import path from "path"
+import { DateTime } from "luxon"
+import _ from "lodash"
+import fs from "fs"
+import randomstring from "randomstring"
 
-module.exports = function(eleventyConfig, config) {
+export default function(eleventyConfig, config) {
 
   // generate images
   async function imageShortcode(src, alt, sizes, divClass) {
@@ -18,6 +18,9 @@ module.exports = function(eleventyConfig, config) {
       formats: ["png","jpg"],
       urlPath: "/assets/img/",
       outputDir: config.OUTPUT_DIR + "/assets/img/",
+      // keep the jpeg fallback for images with alpha channel (eleventy-img >= 6
+      // would drop it and serve the much larger png only)
+      formatFiltering: false,
     })
 
     let imageAttributes = {

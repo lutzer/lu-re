@@ -1,8 +1,8 @@
-const _ = require("lodash")
+import _ from "lodash"
 
 const MAX_ABSTRACT_LENGTH = 256
 
-module.exports = function(eleventyConfig, config) {
+export default function(eleventyConfig, config) {
 
   // split url string in array for navigation bar
   eleventyConfig.addFilter("urlsplit", (url) => {

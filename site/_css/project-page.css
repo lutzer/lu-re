@@ -1,21 +1,12 @@
-@use "sass:color";
-
-@import "vars.scss";
-
 .project-page {
   min-height: 100%;
   overflow-x: hidden;
   margin-bottom: 50px;
-
-  @each $theme in $color-themes {
-    &.color-#{nth($theme, 1)} {
-      background-color: nth($theme, 2);
-    }
-  }
+  background-color: var(--theme-bg);
 
   .image {
     text-align: center;
-    margin: $large-spacing 0;
+    margin: var(--large-spacing) 0;
     cursor:pointer;
 
     &.no-link {
@@ -35,27 +26,30 @@
     font-style: italic;
   }
 
-  // justified gallery: every image in a row gets the same height and a width
-  // proportional to its aspect ratio (--ar, set by the image shortcode), so
-  // nothing is cropped. Rows start at $row-height and grow to fill the width,
-  // up to $max-row-height (an underfilled last row stays capped and centered).
+  /* justified gallery: every image in a row gets the same height and a width
+     proportional to its aspect ratio (--ar, set by the image shortcode), so
+     nothing is cropped. Rows start at --row-height and grow to fill the width,
+     up to --max-row-height (an underfilled last row stays capped and centered). */
   .gallery {
-    $row-height: 150px;
-    $row-height-phone: 100px;
-    $max-row-height: 300px;
-    $max-row-height-phone: 200px;
+    --row-height: 150px;
+    --max-row-height: 300px;
 
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: flex-start;
-    gap: $standard-spacing;
+    gap: var(--standard-spacing);
     line-height: 1;
-    margin: $large-spacing 0;
+    margin: var(--large-spacing) 0;
+
+    @media (max-width: 600px) {
+      --row-height: 100px;
+      --max-row-height: 200px;
+    }
 
     .image {
-      flex: var(--ar, 1) 1 calc(var(--ar, 1) * #{$row-height});
-      max-width: calc(var(--ar, 1) * #{$max-row-height});
+      flex: var(--ar, 1) 1 calc(var(--ar, 1) * var(--row-height));
+      max-width: calc(var(--ar, 1) * var(--max-row-height));
       margin: 0;
 
       img {
@@ -67,29 +61,23 @@
       }
     }
 
-    @media (max-width: $breakpoint-phone) {
-      .image {
-        flex-basis: calc(var(--ar, 1) * #{$row-height-phone});
-        max-width: calc(var(--ar, 1) * #{$max-row-height-phone});
-      }
-    }
+    /* fixed grid instead of justified rows: 2 or 3 columns, 1 on phones
+       usage: <div class="gallery cols-2"> or <div class="gallery cols-3"> */
+    &.cols-2 { --cols: 2; }
+    &.cols-3 { --cols: 3; }
 
-    // fixed grid instead of justified rows: 2 or 3 columns, 1 on phones
-    // usage: <div class="gallery cols-2"> or <div class="gallery cols-3">
-    @each $cols in 2, 3 {
-      &.cols-#{$cols} .image {
-        flex: 0 0 calc((100% - #{($cols - 1) * $standard-spacing}) / #{$cols});
-        max-width: none;
+    &:is(.cols-2, .cols-3) .image {
+      flex: 0 0 calc((100% - (var(--cols) - 1) * var(--standard-spacing)) / var(--cols));
+      max-width: none;
 
-        @media (max-width: $breakpoint-phone) {
-          flex-basis: 100%;
+      @media (max-width: 600px) {
+        flex-basis: 100%;
 
-          img {
-            width: auto;
-            max-width: 100%;
-            max-height: 60vh;
-            margin: 0 auto;
-          }
+        img {
+          width: auto;
+          max-width: 100%;
+          max-height: 60vh;
+          margin: 0 auto;
         }
       }
     }
@@ -113,7 +101,7 @@
 
   .video {
     text-align: center;
-    margin: $large-spacing 0;
+    margin: var(--large-spacing) 0;
 
     video {
       max-width: 100%;
@@ -132,7 +120,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: color.change(black, $alpha: 0.85);
+    background-color: rgb(0 0 0 / 0.85);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -163,8 +151,8 @@
     .close {
       position: fixed;
       bottom: 0;
-      margin: $large-spacing;
+      margin: var(--large-spacing);
     }
-  } 
-  
+  }
+
 }

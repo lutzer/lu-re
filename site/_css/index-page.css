@@ -1,5 +1,3 @@
-@import "vars.scss";
-
 .index-layout {
 
   display: flex;
@@ -14,7 +12,6 @@
 
   .centered-iframe {
     text-align: center;
-    // border: 1px dashed black;
 
     iframe {
       width: 100%;
@@ -41,13 +38,9 @@
     margin-top: 0;
   }
 
-  // a {
-  //   white-space: normal;
-  // } 
-  
   a:not(.page-link) {
     background: none;
-    color: $primary-color;
+    color: var(--primary-color);
     padding: 0;
     border-bottom: 1px solid;
 

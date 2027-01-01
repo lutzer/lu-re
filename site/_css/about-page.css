@@ -1,9 +1,7 @@
-@import "vars.scss";
-
 .about-page {
 
   .content-table {
-    margin: $large-spacing 0;
+    margin: var(--large-spacing) 0;
     ul { padding: 0; list-style: none; }
     li { display: inline;}
   }
@@ -23,7 +21,7 @@
       list-style: none;
   
       h1 {
-        font-family: $font1;
+        font-family: var(--font1);
         font-size: 100%;
         margin: 0;
         padding: 0.5ex 0;

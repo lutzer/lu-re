@@ -4,13 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "rm -rf dist && npm run build:sass && npm run build:webpack && npx @11ty/eleventy -- --openssl-legacy-provider start",
-    "build:sass": "npx sass --style=compressed site/_scss/main.scss site/assets/styles.css",
+    "build": "rm -rf dist && npm run build:webpack && npx @11ty/eleventy",
     "build:webpack": "webpack --mode production",
     "test": "echo \"Error: no test specified\" && exit 1",
     "watch": "rm -rf dist && npm-run-all --parallel watch:*",
     "watch:eleventy": "npx @11ty/eleventy --serve",
-    "watch:sass": "npm run build:sass -- --watch",
     "watch:webpack": "webpack --mode development --watch"
   },
   "repository": {
@@ -24,12 +22,11 @@
   },
   "homepage": "https://github.com/lutzer/lu-re#readme",
   "dependencies": {
-    "@11ty/eleventy": "^2.0.1",
-    "@11ty/eleventy-img": "^3.1.0",
+    "@11ty/eleventy": "^3.2.0",
+    "@11ty/eleventy-img": "^7.1.1",
     "lodash": "^4.17.21",
     "luxon": "^1.27.0",
     "rxjs": "^5.5.12",
-    "sass": "^1.35.1",
     "smoothscroll-polyfill": "^0.4.4"
   },
   "devDependencies": {

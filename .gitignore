@@ -2,5 +2,4 @@ node_modules
 dist
 .DS_Store
 
-site/assets/styles.css*
 site/assets/bundle.js*

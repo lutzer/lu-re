@@ -1,32 +1,18 @@
-@import "vars.scss";
-
-// registered as a color so the browser can transition it; everything that
-// uses var(--theme-bg) (backdrop + header gradient) fades along with it
-@property --theme-bg {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: transparent;
-}
-
-// paint the page canvas in the theme color too, so nothing white shows
-// through while the mobile url bar collapses or during overscroll bounce
+/* paint the page canvas in the theme color too, so nothing white shows
+   through while the mobile url bar collapses or during overscroll bounce.
+   html gets --theme-bg through html:has(#color-theme.color-N), see vars.css */
 html:has(body.project-list-page) {
-  transition: background-color $theme-transition-time;
-
-  @each $theme in $color-themes {
-    &:has(#color-theme.color-#{nth($theme, 1)}) {
-      background-color: nth($theme, 2);
-    }
-  }
+  transition: background-color var(--theme-transition-time);
+  background-color: var(--theme-bg);
 }
 
 .project-list-page {
 
   #color-theme {
-    transition: --theme-bg $theme-transition-time;
+    transition: --theme-bg var(--theme-transition-time);
 
-    // fixed backdrop for the theme color: background-color transitions on the
-    // scroll container (#project-list) are not repainted by the browser
+    /* fixed backdrop for the theme color: background-color transitions on the
+       scroll container (#project-list) are not repainted by the browser */
     &::before {
       content: '';
       position: fixed;
@@ -38,25 +24,15 @@ html:has(body.project-list-page) {
       pointer-events: none;
       background-color: var(--theme-bg);
     }
-
-    @each $theme in $color-themes {
-      &.color-#{nth($theme, 1)} {
-        --theme-bg: #{nth($theme, 2)};
-
-        #project-list {
-          color: nth($theme,3);
-        }
-      }
-    }
   }
 
   .fixed-navbar {
     position: fixed;
     top: 0;
-    width: $content-width;
+    width: var(--content-width);
     z-index: 99;
     -webkit-text-size-adjust: none;
-    
+
     ul {
       width: 100%;
     }
@@ -104,8 +80,9 @@ html:has(body.project-list-page) {
     left: 0;
     right: 0;
     overflow-y: auto;
-    padding: 0 $outer-margin;
-    transition: color $theme-transition-time;
+    padding: 0 var(--outer-margin);
+    color: var(--theme-fg);
+    transition: color var(--theme-transition-time);
     z-index: 1;
 
     .project-list-item {
@@ -116,35 +93,30 @@ html:has(body.project-list-page) {
 
       > div {
         position: relative;
-        width: $content-width;
+        width: var(--content-width);
         text-align: left;
 
         p {
           display: inline;
-          
         }
 
         h2 {
           position: absolute;
-          top: $standard-spacing*2;
-          left: $standard-spacing;
+          top: calc(var(--standard-spacing) * 2);
+          left: var(--standard-spacing);
           background-color: white;
           color: black;
           margin: 0;
           padding: 0.1em 0.2em;
           font-weight: bold;
-          // border: 1px solid black;
-
         }
 
         img, .placeholder {
           display: block;
           width:100%;
           max-height:40vh;
-          margin: $standard-spacing auto;
+          margin: var(--standard-spacing) auto;
           object-fit: cover;
-          // border:1px solid black;
-          // padding: 5px;
         }
 
         .placeholder {
@@ -155,7 +127,7 @@ html:has(body.project-list-page) {
           box-sizing: border-box;
 
           p {
-            display: table-cell; 
+            display: table-cell;
             vertical-align: middle;
             opacity: 0.3;
           }
@@ -164,4 +136,3 @@ html:has(body.project-list-page) {
     }
   }
 }
-

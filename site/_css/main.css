@@ -1,5 +1,3 @@
-@import "vars.scss";
-
 @font-face {
   font-family: 'Rubik';
   src: url('/assets/fonts/Rubik-Regular.ttf')  format('truetype');
@@ -24,14 +22,14 @@ html, body {
 }
 
 body {
-  font-family: $font1;
+  font-family: var(--font1);
   line-height: 1.5em;
   letter-spacing: 0.025em;
-  font-size: $font-size;
+  font-size: var(--font-size);
 }
 
 h1,h2 {
-  font-family: $font2;
+  font-family: var(--font2);
   letter-spacing: 0.02em;
   line-height: 1.2em;
   font-weight: normal;
@@ -45,12 +43,10 @@ h1 {
 h2 {
   font-size: 170%;
   margin-top: 50px;
-  // border-bottom: 1px solid black;
-  // padding: 10px 0;
 }
 
 a:not(.no-decoration) {
-  background-color: $primary-color;
+  background-color: var(--primary-color);
   color: white;
   padding: 0.3ex 0.3em;
   font-weight: bold;
@@ -61,7 +57,7 @@ a:not(.no-decoration) {
   &:hover {
     text-decoration: none;
     background-color: transparent;
-    color: $primary-color;
+    color: var(--primary-color);
   }
 
   &.anchor {
@@ -75,9 +71,9 @@ p {
 }
 
 .content {
-  max-width: $content-width;
+  max-width: var(--content-width);
   margin: 0 auto;
-  padding: 0 $outer-margin $outer-margin $outer-margin;
+  padding: 0 var(--outer-margin) var(--outer-margin) var(--outer-margin);
 }
 
 .center {
@@ -89,7 +85,6 @@ p {
   padding: 30px 0 10px 0;
   margin: 0;
   list-style: none;
-  // background-color: $primary-color;
 
   li {
     display: inline;
@@ -104,7 +99,7 @@ p {
     background-color: transparent;
     padding: 0;
     text-decoration: underline;
-    color: $primary-color;
+    color: var(--primary-color);
 
     &:hover {
       text-decoration: none;
@@ -114,7 +109,7 @@ p {
 }
 
 code {
-  font-family: $font1;
+  font-family: var(--font1);
   background-color: lightgray;
   padding: 5px;
 }
@@ -122,7 +117,7 @@ code {
 .uplink {
   position:fixed;
   bottom: -100px;
-  right: $large-spacing;
+  right: var(--large-spacing);
   text-align: center;
   z-index: 99;
   transition: bottom 500ms;
@@ -130,40 +125,29 @@ code {
 
 body.header-not-at-top {
   .uplink {
-    bottom: $large-spacing;
+    bottom: var(--large-spacing);
   }
 }
 
+/* theme colors, set by the .color-N class (see vars.css) */
 #color-theme {
-  @each $theme in $color-themes {
-    &.color-#{nth($theme, 1)} {
-      color: nth($theme,3);
+  color: var(--theme-fg);
 
-      a:not(.no-decoration) {
-        background-color: nth($theme,4);
+  a:not(.no-decoration) {
+    background-color: var(--theme-link);
 
-        &:hover {
-          background-color: transparent;
-          color: nth($theme,4)
-        }
-      }
+    &:hover {
+      background-color: transparent;
+      color: var(--theme-link);
+    }
+  }
 
-      .navbar a:not(.no-decoration) {
-        background-color: transparent;
-        color: nth($theme,4);
+  .navbar a:not(.no-decoration) {
+    background-color: transparent;
+    color: var(--theme-link);
 
-        &:hover {
-          color: nth($theme,5);
-        }
-      }
+    &:hover {
+      color: var(--theme-nav-hover);
     }
   }
 }
-
-
-
-// import scss code for pages
-@import "index-page.scss";
-@import "about-page.scss";
-@import "project-page.scss";
-@import "project-list-page.scss";
