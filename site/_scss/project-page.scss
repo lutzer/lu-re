@@ -30,6 +30,11 @@
     }
   }
 
+  .caption {
+    font-size:90%;
+    font-style: italic;
+  }
+
   // justified gallery: every image in a row gets the same height and a width
   // proportional to its aspect ratio (--ar, set by the image shortcode), so
   // nothing is cropped. Rows start at $row-height and grow to fill the width,
@@ -44,7 +49,7 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: flex-start;
-    gap: 5px;
+    gap: $standard-spacing;
     line-height: 1;
     margin: $large-spacing 0;
 
@@ -73,7 +78,7 @@
     // usage: <div class="gallery cols-2"> or <div class="gallery cols-3">
     @each $cols in 2, 3 {
       &.cols-#{$cols} .image {
-        flex: 0 0 calc((100% - #{($cols - 1) * 5px}) / #{$cols});
+        flex: 0 0 calc((100% - #{($cols - 1) * $standard-spacing}) / #{$cols});
         max-width: none;
 
         @media (max-width: $breakpoint-phone) {

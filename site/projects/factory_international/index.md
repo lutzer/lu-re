@@ -38,14 +38,14 @@ Drawing on the themes of The Matrix, Pugh’s designs raise questions about the 
 
 3D artist and illustrator Jack Sachs is the second artist to animate our new home – just in time for The Welcome, our spectacular series of events and performances celebrating the opening of Aviva Studios. Known for his colourful and cartoonish characters, Jack has made work for the likes of Nike, Spotify and Vice.
 
-For Factory Settings, he’s created Power Up! – a vibrant world of weird and wonderful digital creatures who need your help exploring Aviva Studios. You can play with friends or explore alone, and customise each of the artworks.
 
-Ready to explore? Download Factory Settings app for iPhone here and Android here, or pop down to Aviva Studios and scan a QR code to download Factory Settings for free – and see the world differently through your screen.
 
-<div class="gallery cols-3">
+<div class="gallery">
   {% image, "sachs1.png", "Final Letterbox", null, "image" %}
   {% image, "sachs2.png", "Final Letterbox", null, "image" %}
 </div>
+
+For Factory Settings, he’s created Power Up! – a vibrant world of weird and wonderful digital creatures who need your help exploring Aviva Studios. You can play with friends or explore alone, and customise each of the artworks.
 
 <div class="iframe-with-asp" style="padding-bottom: 56%;">
   <iframe width="315" height="560"

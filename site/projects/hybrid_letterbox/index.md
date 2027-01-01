@@ -27,11 +27,9 @@ The first prototype of the Hybrid Letterbox generated a lot of interest - not on
 <div class="gallery">
 {% image, "prototype1.jpg", "Prototype of the letterbox", null, "image" %}
 {% image, "prototype3.jpg", "Prototype of the letterbox", null, "image" %}
-</div>
-
-<div class="gallery">
 {% image, "prototype2.jpg", "Prototype of the letterbox", null, "image" %}
 {% image, "prototype4.jpg", "Prototype of the letterbox", null, "image" %}
+<div class="caption">Iterations of the hybrid Letterbox</div>
 </div>
 
 We went through several new iterations of designing the Hybrid Letterbox creating three new prototypes until we were satisfied with the result. Four of the final Letterboxes went to the SPD, to use it for their "#DigitalLEBEN" campaign. The new version of Letterbox runs on a Raspberry Pi, using an 10 inch android tablet for displaying its content.
@@ -45,6 +43,7 @@ We went through several new iterations of designing the Hybrid Letterbox creatin
 {% image, "build4.jpg", "Build process of the letterbox", null, "image" %}
 {% image, "build6.jpg", "Build process of the letterbox", null, "image" %}
 {% image, "build7.jpg", "Build process of the letterbox", null, "image" %}
+<div class="caption">The building process</div>
 </div>
 
 
